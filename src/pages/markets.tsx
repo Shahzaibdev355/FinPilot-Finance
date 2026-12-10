@@ -104,7 +104,7 @@ export default function MarketsPage() {
     isLoading: isNewsLoading,
     isError: isNewsError,
     error: newsError,
-  } = useNews(symbol, 10);
+  } = useNews(10);
 
   useEffect(() => {
     if (isQuoteError && quoteError) {
@@ -154,17 +154,27 @@ export default function MarketsPage() {
       .map((item) => item.close);
   }, [history]);
 
+  // const isLoading =
+  //   isQuoteLoading ||
+  //   isHistoryLoading ||
+  //   isCompanyLoading ||
+  //   isNewsLoading;
+
   const isLoading =
-    isQuoteLoading ||
-    isHistoryLoading ||
-    isCompanyLoading ||
-    isNewsLoading;
+  isQuoteLoading ||
+  isHistoryLoading ||
+  isCompanyLoading;
+
+  // const hasError =
+  //   isQuoteError ||
+  //   isHistoryError ||
+  //   isCompanyError ||
+  //   isNewsError;
 
   const hasError =
-    isQuoteError ||
-    isHistoryError ||
-    isCompanyError ||
-    isNewsError;
+  isQuoteError ||
+  isHistoryError ||
+  isCompanyError;
 
   if (isLoading && !quote && !company && !history && !news) {
     return (
@@ -407,11 +417,11 @@ export default function MarketsPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <h2 className="text-base font-extrabold tracking-[-0.02em]">
-                    Latest coverage
+                      Latest Market News
                   </h2>
 
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Context from selected sources
+                      Recent financial news across the market
                   </p>
                 </div>
 

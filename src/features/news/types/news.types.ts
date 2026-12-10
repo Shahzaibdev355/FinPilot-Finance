@@ -1,3 +1,4 @@
+
 export type NewsSentimentLabel =
   | 'Bullish'
   | 'Somewhat-Bullish'
@@ -11,11 +12,11 @@ export interface NewsArticle {
   summary: string;
   source: string;
   published_at: string;
-  sentiment_score: number;
-  sentiment_label: NewsSentimentLabel;
+  sentiment_score: number | null;
+  sentiment_label: NewsSentimentLabel | null;
 }
 
 export interface NewsResponse {
-  ticker?: string;
+  ticker: string | null;
   articles: NewsArticle[];
 }
