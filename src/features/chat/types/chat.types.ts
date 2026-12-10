@@ -1,7 +1,10 @@
+
 export interface ChatRequest {
-    message: string;
-  }
-  
-  export interface ChatResponse {
-    response: string;
-  }
+  message: string;
+  session_id?: string;
+}
+
+export interface ChatResponse {
+  response: string;
+  session_id: string;
+}

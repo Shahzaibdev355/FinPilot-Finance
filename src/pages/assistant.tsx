@@ -108,7 +108,11 @@ export default function AssistantPage() {
             </div>
 
             <button
-              onClick={() => setMessages([])}
+              // onClick={() => setMessages([])}
+              onClick={() => {
+                setMessages([]);
+                sessionStorage.removeItem('finpilot_session_id');
+              }}
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[10px] font-bold text-muted-foreground hover:bg-muted hover:text-foreground"
               data-testid="button-new-analysis"
             >
@@ -153,9 +157,8 @@ export default function AssistantPage() {
                 {messages.map((message, index) => (
                   <div
                     key={`${message.role}-${index}`}
-                    className={`flex gap-3 ${
-                      message.role === "user" ? "justify-end" : ""
-                    }`}
+                    className={`flex gap-3 ${message.role === "user" ? "justify-end" : ""
+                      }`}
                     data-testid={`message-${message.role}-${index}`}
                   >
                     {message.role === "assistant" && (
@@ -165,11 +168,10 @@ export default function AssistantPage() {
                     )}
 
                     <div
-                      className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-6 ${
-                        message.role === "user"
+                      className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm leading-6 ${message.role === "user"
                           ? "rounded-br-md bg-primary text-primary-foreground"
                           : "rounded-bl-md bg-muted text-foreground"
-                      }`}
+                        }`}
                     >
                       {message.role === "assistant" ? (
                         <div className="prose prose-sm max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0 [&_strong]:font-bold">
