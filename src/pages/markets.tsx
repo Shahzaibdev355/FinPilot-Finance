@@ -30,24 +30,19 @@ const money = (value: number) =>
     currency: 'USD',
   }).format(value);
 
-const formatLargeNumber = (value: string) => {
+const formatLargeNumber = (value: string | number) => {
   const number = Number(value);
 
-  if (!Number.isFinite(number)) {
-    return value;
-  }
+  if (!Number.isFinite(number)) return String(value);
 
-  if (number >= 1_000_000_000_000) {
+  if (number >= 1_000_000_000_000)
     return `$${(number / 1_000_000_000_000).toFixed(2)}T`;
-  }
 
-  if (number >= 1_000_000_000) {
+  if (number >= 1_000_000_000)
     return `$${(number / 1_000_000_000).toFixed(2)}B`;
-  }
 
-  if (number >= 1_000_000) {
+  if (number >= 1_000_000)
     return `$${(number / 1_000_000).toFixed(2)}M`;
-  }
 
   return money(number);
 };
@@ -247,8 +242,8 @@ export default function MarketsPage() {
                     setWatching(false);
                   }}
                   className={`flex w-full items-center gap-3 rounded-xl p-3 text-left transition ${market.symbol === symbol
-                      ? 'bg-[#eff7f5] text-primary'
-                      : 'hover:bg-muted'
+                    ? 'bg-[#eff7f5] text-primary'
+                    : 'hover:bg-muted'
                     }`}
                   data-testid={`button-market-${market.symbol}`}
                 >
@@ -307,12 +302,12 @@ export default function MarketsPage() {
                     </h2>
 
                     <span className="rounded-full bg-muted px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
-                      {company.data.Exchange}
+                    {company.data.exchange}
                     </span>
                   </div>
 
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {company.data.Name} · {company.data.Sector}
+                    {company.data.companyName} · {company.data.sector}
                   </p>
                 </div>
               </div>
@@ -320,8 +315,8 @@ export default function MarketsPage() {
               <button
                 onClick={() => setWatching((value) => !value)}
                 className={`inline-flex h-9 items-center justify-center gap-2 rounded-lg border px-3 text-xs font-bold transition ${watching
-                    ? 'border-[#e6b94c] bg-[#fff7dc] text-[#8b671c]'
-                    : 'border-input text-muted-foreground hover:border-primary/40 hover:text-primary'
+                  ? 'border-[#e6b94c] bg-[#fff7dc] text-[#8b671c]'
+                  : 'border-input text-muted-foreground hover:border-primary/40 hover:text-primary'
                   }`}
                 data-testid="button-watch-market"
               >
@@ -345,8 +340,8 @@ export default function MarketsPage() {
 
                 <div
                   className={`mt-2 flex items-center gap-1 text-xs font-bold ${quote.change_percent >= 0
-                      ? 'text-[#4b8b62]'
-                      : 'text-[#bc624d]'
+                    ? 'text-[#4b8b62]'
+                    : 'text-[#bc624d]'
                     }`}
                 >
                   {quote.change_percent >= 0 ? (
@@ -378,36 +373,33 @@ export default function MarketsPage() {
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5">
+
                 {[
                   [
                     'Market cap',
-                    formatLargeNumber(company.data.MarketCapitalization),
+                    formatLargeNumber(company.data.marketCap),
                   ],
-                  ['P / E ratio', company.data.PERatio],
-                  ['52 week high', money(Number(company.data['52WeekHigh']))],
-                  ['52 week low', money(Number(company.data['52WeekLow']))],
-                  [
-                    'Dividend yield',
-                    `${(
-                      Number(company.data.DividendYield) * 100
-                    ).toFixed(2)}%`,
-                  ],
-                  ['Exchange', company.data.Exchange],
+                  ['Beta', company.data.beta.toFixed(2)],
+                  ['52-week range', company.data.range],
+                  ['Last dividend', money(company.data.lastDividend)],
+                  ['Volume', company.data.volume.toLocaleString()],
+                  ['Exchange', company.data.exchange],
                 ].map(([label, value]) => (
                   <div key={label}>
                     <div className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
                       {label}
                     </div>
-
                     <div className="mt-1.5 font-mono text-sm font-medium">
                       {value}
                     </div>
                   </div>
                 ))}
+
+
               </div>
 
               <p className="mt-6 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
-                {company.data.Description}
+                {company.data.description}
               </p>
             </div>
 
