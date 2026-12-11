@@ -15,6 +15,7 @@ import {
   useLocation,
   Router as WouterRouter,
 } from 'wouter';
+import News from './pages/news';
 
 function Router() {
   return (
@@ -28,7 +29,9 @@ function Router() {
           <Route path="/assistant" component={AssistantPage} />
           <Route path="/markets" component={MarketsPage} />
           <Route path="/portfolio" component={PortfolioPage} />
+          <Route path="/news" component={News} />
           <Route path="/settings" component={SettingsPage} />
+
           <Route component={NotFound} />
         </Switch>
       </FinPilotShell>

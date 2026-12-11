@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { BarChart3, BriefcaseBusiness, ChevronRight, CircleHelp, Compass, LayoutDashboard, Menu, MessageSquareText, Settings, Sparkles, X } from 'lucide-react';
+import { BarChart3, BriefcaseBusiness, ChevronRight, CircleHelp, Compass, LayoutDashboard, Menu, MessageSquareText, Settings, Sparkles, X,   Newspaper, } from 'lucide-react';
 
 type NavItem = { href: string; label: string; icon: typeof LayoutDashboard };
 
@@ -9,6 +9,7 @@ const navItems: NavItem[] = [
   { href: '/assistant', label: 'AI analyst', icon: MessageSquareText },
   { href: '/markets', label: 'Markets', icon: BarChart3 },
   { href: '/portfolio', label: 'Portfolio', icon: BriefcaseBusiness },
+  { href: '/news', label: 'News', icon:  Newspaper },
 ];
 
 export function FinPilotShell({ children }: { children: ReactNode }) {
