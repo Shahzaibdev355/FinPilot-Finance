@@ -5,7 +5,8 @@ import { NewsArticleItem } from '@/components/news-article-item';
 import { useNews } from '@/features/news/hooks/use-news';
 import { showApiError } from '@/lib/api-error';
 
-import { LoadingBlock, PageHeader } from '@/components/finpilot-shell';
+import { PageHeader } from '@/components/finpilot-shell';
+import { NewsListSkeleton } from '@/components/news-list-skeleton';
 
 const PAGE_SIZE = 8;
 // How many articles we request. Filtering and pagination happen client-side.
@@ -81,16 +82,7 @@ export default function News() {
         className="scroll-mt-6 overflow-hidden rounded-2xl border border-border bg-card"
       >
         {newsQuery.isLoading ? (
-          <div className="space-y-px">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <div key={index} className="px-6 py-6 md:px-8">
-                <LoadingBlock className="h-3 w-40" />
-                <LoadingBlock className="mt-3 h-5 w-3/4" />
-                <LoadingBlock className="mt-3 h-4 w-full" />
-                <LoadingBlock className="mt-4 h-6 w-28" />
-              </div>
-            ))}
-          </div>
+          <NewsListSkeleton rows={6} />
         ) : newsQuery.isError ? (
           <div className="flex flex-col items-start gap-3 p-8 text-xs text-muted-foreground">
             <span>Couldn&apos;t load the news feed.</span>
