@@ -16,7 +16,13 @@ import {
 import { MARKET_SYMBOLS } from '@/features/market/constant/market-symbols';
 import { showApiError } from '@/lib/api-error';
 
-import { LoadingBlock, PageHeader } from '@/components/finpilot-shell';
+import { PageHeader } from '@/components/finpilot-shell';
+import { Skeleton } from '@/components/skeleton';
+import {
+  ChartSkeleton,
+  FundamentalsSkeleton,
+  PriceSkeleton,
+} from '@/components/market-skeletons';
 import { MarketChart } from '@/components/data-viz';
 import type { CompanyData } from '@/features/market/types/market.types';
 
@@ -353,7 +359,9 @@ export default function MarketsPage() {
                       {symbol}
                     </h2>
 
-                    {company ? (
+                    {companyQuery.isLoading ? (
+                      <Skeleton className="h-6 w-16 rounded-full" />
+                    ) : company ? (
                       <span className="rounded-full bg-muted px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
                         {company.data.exchange}
                       </span>
@@ -387,10 +395,7 @@ export default function MarketsPage() {
             {/* Price */}
             <div className="mt-10">
               {quoteQuery.isLoading ? (
-                <div className="space-y-3">
-                  <LoadingBlock className="h-10 w-48" />
-                  <LoadingBlock className="h-4 w-36" />
-                </div>
+                <PriceSkeleton />
               ) : quote ? (
                 <>
                   <div
@@ -461,7 +466,7 @@ export default function MarketsPage() {
             >
               {activeTab === 'chart' ? (
                 historyQuery.isLoading ? (
-                  <LoadingBlock className="h-72" />
+                  <ChartSkeleton />
                 ) : chartValues.length > 0 ? (
                   <MarketChart values={chartValues} />
                 ) : (
@@ -479,14 +484,7 @@ export default function MarketsPage() {
                   />
                 )
               ) : companyQuery.isLoading ? (
-                <div className="space-y-6">
-                  <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                    {Array.from({ length: 8 }).map((_, index) => (
-                      <LoadingBlock key={index} className="h-[76px]" />
-                    ))}
-                  </div>
-                  <LoadingBlock className="h-20" />
-                </div>
+                <FundamentalsSkeleton />
               ) : company ? (
                 <FundamentalsPanel key={symbol} data={company.data} />
               ) : (

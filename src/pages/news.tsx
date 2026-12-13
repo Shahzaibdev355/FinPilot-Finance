@@ -9,7 +9,7 @@ import { LoadingBlock, PageHeader } from '@/components/finpilot-shell';
 
 const PAGE_SIZE = 8;
 // How many articles we request. Filtering and pagination happen client-side.
-const FETCH_LIMIT = 50;
+const FETCH_LIMIT = 25;
 
 export default function News() {
   const [search, setSearch] = useState('');
