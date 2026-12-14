@@ -1,5 +1,5 @@
 {
-    "_readme": "Mock data for FinPilot. Used only when VITE_USE_MOCK_API=true. History is newest-first, matching the real API.",
+    "_readme": "Mock data for Finzurio. Used only when VITE_USE_MOCK_API=true. History is newest-first, matching the real API.",
     "market": {
       "quotes": {
         "AAPL": {

@@ -11,11 +11,11 @@ export function getApiErrorMessage(error: unknown): string {
     }
 
     if (error.response?.status === 502) {
-      return 'FinPilot AI service is temporarily unavailable.';
+      return 'Finzurio AI service is temporarily unavailable.';
     }
 
     if (error.response?.status && error.response.status >= 500) {
-      return 'FinPilot is temporarily unavailable. Please try again.';
+      return 'Finzurio is temporarily unavailable. Please try again.';
     }
 
     if (error.response?.status === 404) {

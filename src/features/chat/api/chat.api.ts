@@ -7,7 +7,7 @@ import type {
   ChatResponse,
 } from '../types/chat.types';
 
-const SESSION_KEY = 'finpilot_session_id';
+const SESSION_KEY = 'Finzurio_session_id';
 
 export async function sendChatMessage(
   payload: ChatRequest,

@@ -12,7 +12,7 @@ const navItems: NavItem[] = [
   { href: '/news', label: 'News', icon:  Newspaper },
 ];
 
-export function FinPilotShell({ children }: { children: ReactNode }) {
+export function FinzurioShell({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation();
   const [open, setOpen] = useState(false);
 
@@ -25,7 +25,7 @@ export function FinPilotShell({ children }: { children: ReactNode }) {
               <Compass className="h-5 w-5" strokeWidth={2.5} />
             </span>
             <span>
-              <span className="block text-[15px] font-extrabold tracking-[-0.03em]">FinPilot</span>
+              <span className="block text-[15px] font-extrabold tracking-[-0.03em]">Finzurio</span>
               <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-sidebar-foreground/55">market intelligence</span>
             </span>
           </Link>

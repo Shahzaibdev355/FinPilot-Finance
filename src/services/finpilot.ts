@@ -133,6 +133,6 @@ export async function submitAssistantPrompt(prompt: string) {
   return {
     prompt,
     answer: `Here is a measured read on “${prompt}”. Your portfolio is tilted toward durable large-cap growth, with technology representing 38.8% of invested value. The useful next step is to compare the question against your time horizon and risk capacity rather than react to a single headline. I found no immediate reason to change course based on the available evidence.`,
-    sources: ['FinPilot portfolio snapshot', 'Market Ledger · sector monitor', 'The Briefing · weekly context'],
+    sources: ['Finzurio portfolio snapshot', 'Market Ledger · sector monitor', 'The Briefing · weekly context'],
   };
 }

@@ -15,7 +15,7 @@ import {
   ErrorBlock,
   LoadingBlock,
   PageHeader,
-} from '@/components/finpilot-shell';
+} from '@/components/Finzurio-shell';
 
 const money = (value: number, digits = 2) =>
   new Intl.NumberFormat('en-US', {
@@ -391,7 +391,7 @@ export default function DashboardPage() {
             </h2>
 
             <p className="mt-1 text-xs text-muted-foreground">
-              Current portfolio metrics from FinPilot
+              Current portfolio metrics from Finzurio
             </p>
           </div>
 

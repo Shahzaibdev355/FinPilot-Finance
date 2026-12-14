@@ -15,7 +15,7 @@ import remarkGfm from "remark-gfm";
 import { useChat } from "@/features/chat/hooks/use-chat";
 import { showApiError } from "@/lib/api-error";
 
-import { PageHeader } from "@/components/finpilot-shell";
+import { PageHeader } from "@/components/Finzurio-shell";
 
 type Message = {
   role: "user" | "assistant";
@@ -78,7 +78,7 @@ export default function AssistantPage() {
   return (
     <div className="mx-auto max-w-[1100px] space-y-7">
       <PageHeader
-        eyebrow="FinPilot analyst"
+        eyebrow="Finzurio analyst"
         title="Ask a better question"
         description="A grounded financial conversation for understanding your portfolio and the market. Never a trade recommendation."
         action={
@@ -98,7 +98,7 @@ export default function AssistantPage() {
               </span>
 
               <div>
-                <div className="text-xs font-bold">FinPilot analyst</div>
+                <div className="text-xs font-bold">Finzurio analyst</div>
 
                 <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#5e9b77]" />
@@ -111,7 +111,7 @@ export default function AssistantPage() {
               // onClick={() => setMessages([])}
               onClick={() => {
                 setMessages([]);
-                sessionStorage.removeItem('finpilot_session_id');
+                sessionStorage.removeItem('Finzurio_session_id');
               }}
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[10px] font-bold text-muted-foreground hover:bg-muted hover:text-foreground"
               data-testid="button-new-analysis"
@@ -302,7 +302,7 @@ export default function AssistantPage() {
             <div className="mt-4 space-y-3 text-[11px]">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Model</span>
-                <span className="font-mono">FinPilot Supervisor</span>
+                <span className="font-mono">Finzurio Supervisor</span>
               </div>
 
               <div className="flex justify-between">

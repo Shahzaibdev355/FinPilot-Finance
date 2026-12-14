@@ -16,7 +16,7 @@ import {
 import { MARKET_SYMBOLS } from '@/features/market/constant/market-symbols';
 import { showApiError } from '@/lib/api-error';
 
-import { PageHeader } from '@/components/finpilot-shell';
+import { PageHeader } from '@/components/Finzurio-shell';
 import { Skeleton } from '@/components/skeleton';
 import {
   ChartSkeleton,

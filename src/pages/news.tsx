@@ -5,7 +5,7 @@ import { NewsArticleItem } from '@/components/news-article-item';
 import { useNews } from '@/features/news/hooks/use-news';
 import { showApiError } from '@/lib/api-error';
 
-import { PageHeader } from '@/components/finpilot-shell';
+import { PageHeader } from '@/components/Finzurio-shell';
 import { NewsListSkeleton } from '@/components/news-list-skeleton';
 
 const PAGE_SIZE = 8;

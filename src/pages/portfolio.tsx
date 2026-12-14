@@ -14,7 +14,7 @@ import {
   ErrorBlock,
   LoadingBlock,
   PageHeader,
-} from '@/components/finpilot-shell';
+} from '@/components/Finzurio-shell';
 
 const money = (value: number) =>
   new Intl.NumberFormat('en-US', {

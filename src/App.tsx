@@ -7,7 +7,7 @@ import AssistantPage from '@/pages/assistant';
 import MarketsPage from '@/pages/markets';
 import PortfolioPage from '@/pages/portfolio';
 import SettingsPage from '@/pages/settings';
-import { FinPilotShell } from '@/components/finpilot-shell';
+import { FinzurioShell } from '@/components/Finzurio-shell';
 import { Toaster } from 'sonner';
 import {
   Route,
@@ -22,7 +22,7 @@ function Router() {
     // Keep a shared shell (sidebar, navbar) outside the boundary so it
     // survives a page crash.
     <RoutedErrorBoundary>
-      <FinPilotShell>
+      <FinzurioShell>
         <Switch>
           <Route path="/" component={DashboardPage} />
           <Route path="/dashboard" component={DashboardPage} />
@@ -34,7 +34,7 @@ function Router() {
 
           <Route component={NotFound} />
         </Switch>
-      </FinPilotShell>
+      </FinzurioShell>
     </RoutedErrorBoundary>
   );
 }
