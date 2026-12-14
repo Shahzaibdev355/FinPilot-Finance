@@ -7,7 +7,7 @@ import AssistantPage from '@/pages/assistant';
 import MarketsPage from '@/pages/markets';
 import PortfolioPage from '@/pages/portfolio';
 import SettingsPage from '@/pages/settings';
-import { FinzurioShell } from '@/components/Finzurio-shell';
+import { FinzurioShell } from '@/components/finpilot-shell';
 import { Toaster } from 'sonner';
 import {
   Route,

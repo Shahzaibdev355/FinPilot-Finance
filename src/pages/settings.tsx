@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Check, ChevronRight, Info, Moon, Save, Sun } from 'lucide-react';
-import { PageHeader } from '@/components/Finzurio-shell';
+import { PageHeader } from '@/components/finpilot-shell';
 import { toast } from 'sonner';
 
 type SettingsState = { currency: string; timeframe: string; response: string };

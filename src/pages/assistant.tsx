@@ -15,7 +15,7 @@ import remarkGfm from "remark-gfm";
 import { useChat } from "@/features/chat/hooks/use-chat";
 import { showApiError } from "@/lib/api-error";
 
-import { PageHeader } from "@/components/Finzurio-shell";
+import { PageHeader } from "@/components/finpilot-shell";
 
 type Message = {
   role: "user" | "assistant";

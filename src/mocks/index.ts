@@ -21,7 +21,7 @@ interface MockData {
 let cache: Promise<MockData> | null = null;
 
 export function loadMockData(): Promise<MockData> {
-    cache ??= import('./Finzurio.mock.json').then(
+    cache ??= import('./finpilot.mock.json').then(
         (module) => module.default as unknown as MockData,
     );
 
