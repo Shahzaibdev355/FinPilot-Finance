@@ -21,8 +21,9 @@ export function FinzurioShell({ children }: { children: ReactNode }) {
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col bg-sidebar px-4 py-5 text-sidebar-foreground transition-transform duration-300 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between px-3">
           <Link href="/dashboard" className="flex items-center gap-3" data-testid="link-brand">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-[0_5px_0_hsl(187_43%_10%)]">
-              <Compass className="h-5 w-5" strokeWidth={2.5} />
+            <span className="grid h-11 w-11 place-items-center rounded-xl ">
+              {/* <Compass className="h-5 w-5" strokeWidth={2.5} /> */}
+              <img src="/public/finzurio-logo2.png" alt="" />
             </span>
             <span>
               <span className="block text-[15px] font-extrabold tracking-[-0.03em]">Finzurio</span>
